@@ -102,13 +102,17 @@ export function HeroGridGlow({ containerRef }: HeroGridGlowProps) {
     const getColor = (hue: CellState['hue'], alpha: number) => {
       switch (hue) {
         case 'emerald':
-          return `rgba(52, 211, 153, ${alpha})`
+          // Kolibrie Sage (#B9C48A)
+          return `rgba(185, 196, 138, ${alpha})`
         case 'amber':
-          return `rgba(251, 191, 36, ${alpha})`
+          // Kolibrie Butter (#FFD46E)
+          return `rgba(255, 212, 110, ${alpha})`
         case 'rose':
-          return `rgba(251, 113, 133, ${alpha})`
+          // Kolibrie Tomato (#EF4A23)
+          return `rgba(239, 74, 35, ${alpha})`
         default:
-          return `rgba(255, 255, 255, ${alpha})`
+          // Kolibrie Warm Cream (#FAF3E4)
+          return `rgba(250, 243, 228, ${alpha})`
       }
     }
 
@@ -125,8 +129,8 @@ export function HeroGridGlow({ containerRef }: HeroGridGlowProps) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, width, height)
 
-      // 1. Subtle architectural micro-square grid lines
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.042)'
+      // 1. Subtle warm cream micro-square grid lines
+      ctx.strokeStyle = 'rgba(250, 243, 228, 0.048)'
       ctx.lineWidth = 1
       ctx.beginPath()
       for (let x = 0; x <= width; x += CELL) {
@@ -209,7 +213,7 @@ export function HeroGridGlow({ containerRef }: HeroGridGlowProps) {
 
           // Tiny corner pinpoint specular when brightly lit
           if (intensity > 0.38) {
-            ctx.fillStyle = `rgba(255, 255, 255, ${(intensity - 0.35) * 0.65})`
+            ctx.fillStyle = `rgba(250, 243, 228, ${(intensity - 0.35) * 0.65})`
             ctx.fillRect(x + inset, y + inset, 2, 2)
           }
         }

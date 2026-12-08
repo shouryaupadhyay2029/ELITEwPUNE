@@ -95,12 +95,13 @@
   height: 100dvh;
   min-height: 660px;
   max-height: 920px;
-  background-color: #000000;
-  /* Instant-FCP atmospheric horizon matching #3 AI Runtime before/if video buffers */
+  background-color: #141110;
+  /* Instant-FCP warm golden-hour Espresso/Tomato/Butter horizon matching the Cream & Tomato site */
   background-image:
-    radial-gradient(120% 58% at 50% 48%, rgba(168, 128, 146, 0.34) 0%, rgba(92, 54, 72, 0.24) 36%, rgba(14, 10, 14, 0.94) 68%, #000000 100%),
-    radial-gradient(90% 34% at 50% 10%, rgba(218, 206, 224, 0.26) 0%, rgba(140, 118, 138, 0.08) 55%, transparent 100%);
-  color: var(--rt-text);
+    radial-gradient(120% 58% at 50% 48%, rgba(239, 74, 35, 0.34) 0%, rgba(168, 72, 40, 0.26) 36%, rgba(20, 17, 16, 0.94) 68%, #141110 100%),
+    radial-gradient(90% 34% at 50% 10%, rgba(250, 243, 228, 0.28) 0%, rgba(255, 212, 110, 0.14) 55%, transparent 100%);
+  border-bottom: 2px solid #ef4a23;
+  color: #faf3e4;
   font-family: var(--font-inter);
   overflow: hidden;
   display: flex;
@@ -117,15 +118,18 @@
   object-fit: cover;
   pointer-events: none;
   z-index: 0;
+  /* Preserve 100% of the flowing grainy wave texture while color-grading violet -> warm Tomato/Butter/Cream */
+  filter: sepia(0.76) saturate(1.9) hue-rotate(-24deg) contrast(1.06) brightness(0.98);
 }
 
-/* Subtle bottom vignette so hero smoothly bridges into stats & cream workspace */
+/* Warm golden-hour color grade + Espresso vignette bridging hero seamlessly into Cream workspace */
 .rt-video-vignette {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.44) 80%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.04) 36%, rgba(0, 0, 0, 0.78) 100%);
+    radial-gradient(95% 42% at 50% 44%, rgba(239, 74, 35, 0.22) 0%, rgba(255, 212, 110, 0.08) 42%, transparent 74%),
+    radial-gradient(ellipse at 50% 42%, rgba(20, 17, 16, 0.04) 0%, rgba(20, 17, 16, 0.46) 80%),
+    linear-gradient(180deg, rgba(20, 17, 16, 0.26) 0%, rgba(20, 17, 16, 0.04) 36%, rgba(20, 17, 16, 0.84) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -140,7 +144,7 @@
   margin-left: calc(clamp(14px, 3vw, 32px) * -1);
   margin-top: calc(clamp(16px, 2.4vh, 28px) * -1);
   padding: 14px clamp(18px, 3vw, 34px) 16px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.58) 72%, rgba(0, 0, 0, 0) 100%);
+  background: linear-gradient(180deg, rgba(20, 17, 16, 0.92) 0%, rgba(20, 17, 16, 0.56) 72%, rgba(20, 17, 16, 0) 100%);
   animation: rtSlideDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -164,7 +168,7 @@
   font-size: clamp(22px, 2.35vw, 32px);
   letter-spacing: 0.03em;
   line-height: 0.92;
-  color: #ffffff;
+  color: #faf3e4;
   transition: opacity 0.2s ease;
 }
 
@@ -177,7 +181,7 @@
   font-size: 13.5px;
   font-weight: 400;
   letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(250, 243, 228, 0.86);
   cursor: pointer;
   transition: color 0.18s ease, opacity 0.18s ease;
   white-space: nowrap;
@@ -185,16 +189,16 @@
 
 .figaro-link:hover,
 .figaro-link.is-active {
-  color: #ffffff;
+  color: #faf3e4;
 }
 
 .figaro-link-accent {
-  color: #a98be0;
+  color: #ffd46e;
 }
 
 .figaro-link-accent:hover,
 .figaro-link-accent.is-active {
-  color: #c9b5f2;
+  color: #ef4a23;
 }
 
 /* Exact #3 Overlapping Trust Rings */
@@ -209,8 +213,8 @@
   width: var(--trust-size);
   height: var(--trust-size);
   border-radius: 50%;
-  background: var(--rt-trust-bg);
-  border: 1px solid var(--rt-trust-border);
+  background: #1c1715;
+  border: 1px solid rgba(250, 243, 228, 0.22);
   padding: 5px;
   display: grid;
   place-items: center;
@@ -225,7 +229,7 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: #ffffff;
+  background: #faf3e4;
   display: grid;
   place-items: center;
 }
@@ -236,8 +240,8 @@
 
 .rt-trust-pill {
   height: var(--trust-size);
-  background: var(--rt-trust-bg);
-  border: 1px solid var(--rt-trust-border);
+  background: rgba(20, 17, 16, 0.86);
+  border: 1px solid rgba(250, 243, 228, 0.22);
   border-radius: 999px;
   margin-left: calc(var(--trust-size) * -0.42);
   padding-left: calc(var(--trust-size) * 0.62);
@@ -247,22 +251,22 @@
   font-family: var(--font-inter);
   font-weight: 500;
   font-size: clamp(11.5px, 1.35vw, 13.5px);
-  color: var(--rt-trust-text);
+  color: #faf3e4;
   white-space: nowrap;
 }
 
-/* Exact #3 BubbledotICG-FinePos Dot-Matrix Headline (solid white + crisp subtle dot bloom) */
+/* Exact #3 BubbledotICG-FinePos Dot-Matrix Headline in Warm Cream + Golden-Hour Bloom */
 .rt-headline {
   font-family: var(--font-dot);
   font-weight: 400;
-  color: #ffffff;
+  color: #faf3e4;
   font-size: clamp(32px, 6.4vw, 84px);
   letter-spacing: -0.04em;
   line-height: 1.1;
   margin: 0 auto;
   text-shadow:
-    0 0 24px rgba(255, 255, 255, 0.22),
-    0 0 6px rgba(255, 255, 255, 0.28);
+    0 0 26px rgba(255, 212, 110, 0.28),
+    0 0 6px rgba(250, 243, 228, 0.34);
 }
 
 .rt-headline-line {
@@ -280,18 +284,18 @@
   font-size: clamp(14.5px, 1.55vw, 17.5px);
   font-weight: 400;
   line-height: 1.55;
-  color: #e4e4e7;
-  opacity: 0.88;
+  color: #ede3d3;
+  opacity: 0.9;
   text-wrap: balance;
 }
 
-/* Exact #3 White Glowing Pill CTA */
+/* Warm Cream Glowing Pill CTA (Matches Site Cream & Butter Palette) */
 .rt-cta-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #ffffff;
-  color: #000000;
+  background: #faf3e4;
+  color: #141110;
   font-family: var(--font-inter);
   font-weight: 600;
   font-size: clamp(13.5px, 1.45vw, 14.5px);
@@ -299,27 +303,28 @@
   border-radius: 999px;
   cursor: pointer;
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.15),
-    0 0 22px rgba(255, 255, 255, 0.32),
-    0 0 44px rgba(255, 255, 255, 0.12);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    0 0 0 1px rgba(250, 243, 228, 0.25),
+    0 0 24px rgba(255, 212, 110, 0.36),
+    0 0 46px rgba(239, 74, 35, 0.2);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease;
 }
 
 .rt-cta-primary:hover {
+  background: #ffd46e;
   transform: translateY(-2px) scale(1.02);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.28),
-    0 0 28px rgba(255, 255, 255, 0.48),
-    0 0 56px rgba(255, 255, 255, 0.2);
+    0 0 0 1px rgba(255, 212, 110, 0.45),
+    0 0 30px rgba(255, 212, 110, 0.55),
+    0 0 58px rgba(239, 74, 35, 0.28);
 }
 
 .rt-cta-secondary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(40, 40, 42, 0.82);
-  color: #e4e4e7;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(20, 17, 16, 0.82);
+  color: #faf3e4;
+  border: 1px solid rgba(250, 243, 228, 0.26);
   backdrop-filter: blur(8px);
   font-family: var(--font-mono);
   font-weight: 500;
@@ -331,16 +336,16 @@
 }
 
 .rt-cta-secondary:hover {
-  background: rgba(56, 56, 60, 0.92);
-  border-color: rgba(255, 255, 255, 0.45);
-  color: #ffffff;
+  background: rgba(34, 28, 25, 0.94);
+  border-color: rgba(255, 212, 110, 0.55);
+  color: #faf3e4;
   transform: translateY(-1px);
 }
 
 .rt-stat-glyph {
   font-family: var(--font-dot);
   font-size: clamp(22px, 2.9vw, 33px);
-  color: #ffffff;
+  color: #ffd46e;
   line-height: 1;
 }
 

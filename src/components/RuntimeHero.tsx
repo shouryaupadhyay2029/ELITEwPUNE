@@ -194,9 +194,9 @@ export function RuntimeHero({
           </div>
 
           {/* Col 5: Far-Right 2-Line Editorial Descriptor */}
-          <div className="hidden text-left font-inter text-[12.5px] leading-[1.24] tracking-[-0.01em] text-white/90 lg:block">
+          <div className="hidden text-left font-inter text-[12.5px] leading-[1.24] tracking-[-0.01em] text-[#faf3e4]/90 lg:block">
             <div>Evidence-Grounded Brief Review,</div>
-            <div className="text-white/75">Zero Silent Assumptions</div>
+            <div className="text-[#faf3e4]/70">Zero Silent Assumptions</div>
           </div>
 
           {/* Mobile Minimal Text Controls (≤768px — Zero Chunky Pills) */}
@@ -320,7 +320,7 @@ export function RuntimeHero({
             onClick={onQuickTryClassic}
             className="rt-cta-secondary"
           >
-            <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+            <Sparkles className="h-3.5 w-3.5 text-[#ffd46e]" />
             <span>Try &ldquo;Build a modern website quickly&rdquo;</span>
           </button>
         </div>
@@ -337,7 +337,7 @@ export function RuntimeHero({
             <span className="rt-stat-glyph" aria-hidden="true">
               {stat.glyph}
             </span>
-            <div className="font-inter text-[clamp(18px,2.2vw,26px)] font-medium tracking-[-0.025em] text-white">
+            <div className="font-inter text-[clamp(18px,2.2vw,26px)] font-medium tracking-[-0.025em] text-[#faf3e4]">
               <AnimatedStatValue
                 target={stat.target}
                 suffix={stat.suffix}
@@ -345,7 +345,7 @@ export function RuntimeHero({
                 index={i}
               />
             </div>
-            <div className="font-inter text-[clamp(11px,1.2vw,12.5px)] text-[#8e8e8e]">
+            <div className="font-inter text-[clamp(11px,1.2vw,12.5px)] text-[#b9afa2]">
               {stat.label}
             </div>
           </div>
