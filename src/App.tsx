@@ -26,12 +26,39 @@ gsap.registerPlugin(ScrollTrigger)
 
 const STORAGE_KEY = 'briefready_drafts_v1'
 
+function isValidSavedDraft(value: unknown): value is SavedDraft {
+  if (!value || typeof value !== 'object') return false
+  const d = value as Record<string, unknown>
+  if (
+    typeof d.id !== 'string' ||
+    typeof d.title !== 'string' ||
+    typeof d.savedAt !== 'string' ||
+    typeof d.readinessScore !== 'number' ||
+    !d.analysis ||
+    typeof d.analysis !== 'object'
+  ) {
+    return false
+  }
+  const a = d.analysis as Record<string, unknown>
+  return (
+    typeof a.id === 'string' &&
+    typeof a.originalText === 'string' &&
+    Array.isArray(a.items) &&
+    Array.isArray(a.vagueTerms) &&
+    Array.isArray(a.briefSections) &&
+    Array.isArray(a.checklist) &&
+    Array.isArray(a.questions) &&
+    Boolean(a.telemetry && typeof a.telemetry === 'object')
+  )
+}
+
 function loadSavedDrafts(): SavedDraft[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return []
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? (parsed as SavedDraft[]) : []
+    const parsed: unknown = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter(isValidSavedDraft).slice(0, 12)
   } catch {
     return []
   }
