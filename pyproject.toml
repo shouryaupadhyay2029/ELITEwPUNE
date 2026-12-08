@@ -1,3 +1,15 @@
+[project]
+name = "briefready-api"
+version = "1.0.0"
+description = "BriefReady 4-Layer Anti-Assumption Project Scope Proofreader API"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "pydantic>=2.10.0",
+    "google-genai>=1.0.0",
+    "python-dotenv>=1.0.1",
+]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

@@ -3,9 +3,9 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from api.guardrail import run_guardrail_pipeline, verify_quote_span
 from api.index import app
-from api.models import LLMCandidateClaim, LLMExtractionPayload, LLMVagueFlag
+from backend.guardrail import run_guardrail_pipeline, verify_quote_span
+from backend.models import LLMCandidateClaim, LLMExtractionPayload, LLMVagueFlag
 
 client = TestClient(app)
 

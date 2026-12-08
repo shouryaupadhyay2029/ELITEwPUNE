@@ -1,17 +1,23 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
+
+# Ensure repository root is importable on both Vercel Python Serverless and local uvicorn
+_ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(_ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(_ROOT_DIR))
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.guardrail import run_guardrail_pipeline
-from api.models import AnalyzeRequest, BriefAnalysis
+from backend.guardrail import run_guardrail_pipeline
+from backend.models import AnalyzeRequest, BriefAnalysis
 
 # Load local .env if present (never overrides existing Vercel/system env vars)
-_ROOT_ENV = Path(__file__).resolve().parent.parent / ".env"
+_ROOT_ENV = _ROOT_DIR / ".env"
 if _ROOT_ENV.exists():
     load_dotenv(_ROOT_ENV, override=False)
 
