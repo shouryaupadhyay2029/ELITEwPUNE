@@ -592,7 +592,7 @@ export function runLocalDeterministicAnalysis(rawText: string): BriefAnalysis {
 export async function analyzeProjectRequest(rawText: string): Promise<BriefAnalysis> {
   const apiBase = import.meta.env.VITE_API_URL || ''
   const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 25000)
+  const timeout = setTimeout(() => controller.abort(), 45000)
 
   try {
     const res = await fetch(`${apiBase}/api/analyze`, {
